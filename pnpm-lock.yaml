@@ -125,8 +125,8 @@ importers:
         specifier: 26.0.1
         version: 26.0.1
       semantic-release-cmyr-config:
-        specifier: ^1.1.0
-        version: 1.1.0(semantic-release@26.0.1)
+        specifier: ^1.1.1
+        version: 1.1.1(semantic-release@26.0.1)
       ts-jest:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@7.29.7)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7))(esbuild@0.28.1)(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.11)(ts-node@10.9.2(@types/node@26.6.11)(typescript@6.0.3)))(typescript@6.0.3)
@@ -3030,8 +3030,8 @@ packages:
     resolution: {integrity: sha512-HdxRxuS8bBXVIuo4V82gvSwAXT0vYQUizrjs/izmPg5JdDstr8v8I5hduGL3iQbG+o310dUDxC4+LetuS5hu9w==}
     engines: {node: '>=22'}
 
-  conventional-changelog-cmyr-config@3.0.0:
-    resolution: {integrity: sha512-QhD/0545XRgspCcopi2d5L8ffFdiqsaqqcQfGRprv18CVH0NUQUtfORpbNqEOWwl1VxYj1pZUcVyxHTSfam1Xg==}
+  conventional-changelog-cmyr-config@3.1.2:
+    resolution: {integrity: sha512-9roTUAub9cFrBEK5KsKXlGabEIAC2BrhxRx0lq1r/f/CElob1KHI+MoZ41xKsuxLQbZqTWaPb7BiVX9C/PAVvQ==}
     engines: {node: '>=18'}
 
   conventional-changelog-conventionalcommits@10.4.1:
@@ -5418,8 +5418,8 @@ packages:
     resolution: {integrity: sha512-2NPWZxRrsaf5Ka4k04caZ/BWehi+8tdunQ7X+hqdfNs3tVGcDixezqbMgC+MYu3DAnlzJyA9A6RO9p+SxlZoqQ==}
     hasBin: true
 
-  semantic-release-cmyr-config@1.1.0:
-    resolution: {integrity: sha512-8mfdHnYgXxspqjURYfLidg2SjerAI/bfZLcxW7tsSTrvgMuKLeVVoeqc7QTzorjKnkHSakxNnzm/3xjyVWqXug==}
+  semantic-release-cmyr-config@1.1.1:
+    resolution: {integrity: sha512-7iDUdbatxjX2cA0MEwJq3MP1VrVfkz9EywJoCFO3AxH1qjBJxfeDK/pOrBloiPikXG0PguQSr7G1KVG0bKWw6Q==}
     engines: {node: ^22.22.2 || >=24.15}
     peerDependencies:
       semantic-release: '>=24'
@@ -9395,10 +9395,11 @@ snapshots:
     dependencies:
       '@conventional-changelog/template': 1.4.1
 
-  conventional-changelog-cmyr-config@3.0.0:
+  conventional-changelog-cmyr-config@3.1.2:
     dependencies:
       compare-func: 2.0.0
       debug: 4.4.3
+      handlebars: 4.7.10
     transitivePeerDependencies:
       - supports-color
 
@@ -12195,11 +12196,11 @@ snapshots:
       - utf-8-validate
     optional: true
 
-  semantic-release-cmyr-config@1.1.0(semantic-release@26.0.1):
+  semantic-release-cmyr-config@1.1.1(semantic-release@26.0.1):
     dependencies:
       '@semantic-release/changelog': 7.0.0(semantic-release@26.0.1)
       '@semantic-release/git': 11.0.1(semantic-release@26.0.1)
-      conventional-changelog-cmyr-config: 3.0.0
+      conventional-changelog-cmyr-config: 3.1.2
       semantic-release: 26.0.1
     transitivePeerDependencies:
       - supports-color
