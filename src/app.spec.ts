@@ -24,7 +24,14 @@ jest.mock('./env', () => ({
     AUTH_PUSH_KEY: undefined,
     AUTH_FORWARD_KEY: undefined,
     ALLOW_PUBLIC_FORWARD: false,
+    ALLOW_PUBLIC_PUSH: false,
+    ALLOW_PRIVATE_FORWARD: false,
+    RATE_LIMIT_MAX: 0,
+    RATE_LIMIT_WINDOW_MS: 60000,
+    TRUST_PROXY: true,
+    CORS_ORIGIN: [],
     __PROD__: false,
+    __DEV__: false,
     PORT: 3000,
     TIMEOUT: 20000,
 }))
@@ -32,6 +39,15 @@ jest.mock('./env', () => ({
 const mockedBatchPush = jest.mocked(batchPushAllInOne)
 const mockedForwardPush = jest.mocked(runPushAllInOne)
 const mockedWinstonLogger = jest.mocked(winstonLogger)
+
+const envMock = jest.requireMock('./env') as {
+    AUTH_PUSH_KEY?: string
+    AUTH_FORWARD_KEY?: string
+    ALLOW_PUBLIC_FORWARD?: boolean
+    ALLOW_PUBLIC_PUSH?: boolean
+    ALLOW_PRIVATE_FORWARD?: boolean
+    __PROD__?: boolean
+}
 
 interface PushResponse {
     message: string
@@ -63,6 +79,12 @@ beforeEach(() => {
 
 afterEach(() => {
     delete process.env.PUSH_TEST_SENTINEL
+    envMock.AUTH_PUSH_KEY = undefined
+    envMock.AUTH_FORWARD_KEY = undefined
+    envMock.ALLOW_PUBLIC_FORWARD = false
+    envMock.ALLOW_PUBLIC_PUSH = false
+    envMock.ALLOW_PRIVATE_FORWARD = false
+    envMock.__PROD__ = false
 })
 
 describe('GET /option', () => {
@@ -76,6 +98,17 @@ describe('GET /option', () => {
     })
 })
 
+describe('CORS', () => {
+    it('默认不返回跨域响应头', async () => {
+        const response = await app.request('/option', {
+            headers: { Origin: 'https://evil.example' },
+        })
+
+        expect(response.status).toBe(200)
+        expect(response.headers.get('access-control-allow-origin')).toBeNull()
+    })
+})
+
 describe('POST /push', () => {
     it('缺少 title 时应返回 400', async () => {
         const response = await jsonRequest('/push', { desp: '描述' })
@@ -84,6 +117,28 @@ describe('POST /push', () => {
         expect(response.status).toBe(400)
         expect(body.status).toBe(400)
         expect(body.message).toContain('title is required')
+        expect(mockedBatchPush).not.toHaveBeenCalled()
+    })
+
+    it('请求体不是合法 JSON 时应返回 400', async () => {
+        const response = await app.request('/push', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{bad',
+        })
+        const body = await response.json() as ErrorResponse
+
+        expect(response.status).toBe(400)
+        expect(body.message).toContain('Invalid JSON body')
+        expect(mockedBatchPush).not.toHaveBeenCalled()
+    })
+
+    it('title 不是字符串时应返回 400', async () => {
+        const response = await jsonRequest('/push', { title: 123 })
+        const body = await response.json() as ErrorResponse
+
+        expect(response.status).toBe(400)
+        expect(body.message).toContain('title must be a string')
         expect(mockedBatchPush).not.toHaveBeenCalled()
     })
 
@@ -148,6 +203,32 @@ describe('POST /forward', () => {
         })
     })
 
+    it('默认拒绝访问私网地址且不调用推送实现', async () => {
+        const response = await jsonRequest('/forward', {
+            title: '标题',
+            type: 'Ntfy',
+            config: { NTFY_URL: 'http://127.0.0.1:3998', NTFY_TOPIC: 't' },
+        })
+        const body = await response.json() as ErrorResponse
+
+        expect(response.status).toBe(400)
+        expect(body.message).toContain('禁止访问')
+        expect(mockedForwardPush).not.toHaveBeenCalled()
+    })
+
+    it('显式开启 ALLOW_PRIVATE_FORWARD 后允许私网地址', async () => {
+        envMock.ALLOW_PRIVATE_FORWARD = true
+
+        const response = await jsonRequest('/forward', {
+            title: '标题',
+            type: 'Ntfy',
+            config: { NTFY_URL: 'http://127.0.0.1:3998', NTFY_TOPIC: 't' },
+        })
+
+        expect(response.status).toBe(200)
+        expect(mockedForwardPush).toHaveBeenCalledTimes(1)
+    })
+
     it('未知 type 时应返回 400，且不调用推送实现', async () => {
         const response = await jsonRequest('/forward', {
             title: '标题',
@@ -164,17 +245,12 @@ describe('POST /forward', () => {
 
 describe('鉴权', () => {
     // app.ts 在请求时读取鉴权配置，因此直接改动被 mock 的 env 模块即可
-    const envMock = jest.requireMock('./env') as {
-        AUTH_PUSH_KEY?: string
-        AUTH_FORWARD_KEY?: string
-        ALLOW_PUBLIC_FORWARD?: boolean
-        __PROD__?: boolean
-    }
-
     afterEach(() => {
         envMock.AUTH_PUSH_KEY = undefined
         envMock.AUTH_FORWARD_KEY = undefined
         envMock.ALLOW_PUBLIC_FORWARD = false
+        envMock.ALLOW_PUBLIC_PUSH = false
+        envMock.ALLOW_PRIVATE_FORWARD = false
         envMock.__PROD__ = false
     })
 
@@ -201,6 +277,34 @@ describe('鉴权', () => {
             body: JSON.stringify({ title: '标题', type: 'ServerChanTurbo', config: {} }),
         })
         expect(forward.status).toBe(200)
+    })
+
+    it('生产环境未配置 AUTH_PUSH_KEY 且未显式放行时 /push 返回 503', async () => {
+        envMock.__PROD__ = true
+        envMock.ALLOW_PUBLIC_PUSH = false
+
+        const response = await app.request('/push', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: '标题' }),
+        })
+
+        expect(response.status).toBe(503)
+        expect(mockedBatchPush).not.toHaveBeenCalled()
+    })
+
+    it('生产环境设置 ALLOW_PUBLIC_PUSH=true 后允许匿名 /push', async () => {
+        envMock.__PROD__ = true
+        envMock.ALLOW_PUBLIC_PUSH = true
+
+        const response = await app.request('/push', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: '标题' }),
+        })
+
+        expect(response.status).toBe(200)
+        expect(mockedBatchPush).toHaveBeenCalledTimes(1)
     })
 
     it('配置 AUTH_FORWARD_KEY 后 /forward 需要 Bearer token', async () => {

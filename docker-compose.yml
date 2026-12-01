@@ -15,5 +15,13 @@ services:
       AUTH_PUSH_KEY: ${AUTH_PUSH_KEY:-}
       AUTH_FORWARD_KEY: ${AUTH_FORWARD_KEY:-}
       ALLOW_PUBLIC_FORWARD: ${ALLOW_PUBLIC_FORWARD:-false}
+      ALLOW_PUBLIC_PUSH: ${ALLOW_PUBLIC_PUSH:-false}
+      ALLOW_PRIVATE_FORWARD: ${ALLOW_PRIVATE_FORWARD:-false}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-60}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - ./logs:/app/logs

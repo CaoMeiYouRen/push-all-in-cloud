@@ -44,6 +44,13 @@ describe('env 默认值', () => {
             AUTH_PUSH_KEY: undefined,
             AUTH_FORWARD_KEY: undefined,
             ALLOW_PUBLIC_FORWARD: undefined,
+            ALLOW_PUBLIC_PUSH: undefined,
+            ALLOW_PRIVATE_FORWARD: undefined,
+            RATE_LIMIT_MAX: undefined,
+            RATE_LIMIT_WINDOW_MS: undefined,
+            TRUST_PROXY: undefined,
+            VERCEL: undefined,
+            CORS_ORIGIN: undefined,
         })
 
         expect(env.PORT).toBe(3000)
@@ -52,6 +59,12 @@ describe('env 默认值', () => {
         expect(env.AUTH_PUSH_KEY).toBeUndefined()
         expect(env.AUTH_FORWARD_KEY).toBeUndefined()
         expect(env.ALLOW_PUBLIC_FORWARD).toBe(false)
+        expect(env.ALLOW_PUBLIC_PUSH).toBe(false)
+        expect(env.ALLOW_PRIVATE_FORWARD).toBe(false)
+        expect(env.RATE_LIMIT_MAX).toBe(60)
+        expect(env.RATE_LIMIT_WINDOW_MS).toBe(60000)
+        expect(env.TRUST_PROXY).toBe(false)
+        expect(env.CORS_ORIGIN).toEqual([])
         expect(env.__PROD__).toBe(false)
         expect(env.__DEV__).toBe(false)
     })
@@ -76,6 +89,12 @@ describe('env 显式配置', () => {
             AUTH_PUSH_KEY: 'push-key',
             AUTH_FORWARD_KEY: 'forward-key',
             ALLOW_PUBLIC_FORWARD: 'true',
+            ALLOW_PUBLIC_PUSH: 'true',
+            ALLOW_PRIVATE_FORWARD: 'true',
+            RATE_LIMIT_MAX: '120',
+            RATE_LIMIT_WINDOW_MS: '30000',
+            TRUST_PROXY: 'false',
+            CORS_ORIGIN: 'https://a.example, https://b.example',
         })
 
         expect(env.PORT).toBe(8080)
@@ -84,11 +103,37 @@ describe('env 显式配置', () => {
         expect(env.AUTH_PUSH_KEY).toBe('push-key')
         expect(env.AUTH_FORWARD_KEY).toBe('forward-key')
         expect(env.ALLOW_PUBLIC_FORWARD).toBe(true)
+        expect(env.ALLOW_PUBLIC_PUSH).toBe(true)
+        expect(env.ALLOW_PRIVATE_FORWARD).toBe(true)
+        expect(env.RATE_LIMIT_MAX).toBe(120)
+        expect(env.RATE_LIMIT_WINDOW_MS).toBe(30000)
+        expect(env.TRUST_PROXY).toBe(false)
+        expect(env.CORS_ORIGIN).toEqual(['https://a.example', 'https://b.example'])
     })
 
     it('ALLOW_PUBLIC_FORWARD 仅当值为 true 时开启', () => {
         expect(loadEnv({ ALLOW_PUBLIC_FORWARD: 'false' }).ALLOW_PUBLIC_FORWARD).toBe(false)
         expect(loadEnv({ ALLOW_PUBLIC_FORWARD: '1' }).ALLOW_PUBLIC_FORWARD).toBe(false)
+    })
+
+    it('ALLOW_PUBLIC_PUSH / ALLOW_PRIVATE_FORWARD 仅当值为 true 时开启', () => {
+        expect(loadEnv({ ALLOW_PUBLIC_PUSH: 'false' }).ALLOW_PUBLIC_PUSH).toBe(false)
+        expect(loadEnv({ ALLOW_PUBLIC_PUSH: '1' }).ALLOW_PUBLIC_PUSH).toBe(false)
+        expect(loadEnv({ ALLOW_PRIVATE_FORWARD: 'false' }).ALLOW_PRIVATE_FORWARD).toBe(false)
+        expect(loadEnv({ ALLOW_PRIVATE_FORWARD: '1' }).ALLOW_PRIVATE_FORWARD).toBe(false)
+    })
+
+    it('未显式配置 TRUST_PROXY 时仅在 Vercel 上默认开启', () => {
+        expect(loadEnv({ TRUST_PROXY: undefined, VERCEL: undefined }).TRUST_PROXY).toBe(false)
+        expect(loadEnv({ TRUST_PROXY: undefined, VERCEL: '1' }).TRUST_PROXY).toBe(true)
+        expect(loadEnv({ TRUST_PROXY: 'true', VERCEL: undefined }).TRUST_PROXY).toBe(true)
+        expect(loadEnv({ TRUST_PROXY: 'false', VERCEL: '1' }).TRUST_PROXY).toBe(false)
+    })
+
+    it('限流参数为 0 时保持 0（表示关闭），非法值回退默认', () => {
+        expect(loadEnv({ RATE_LIMIT_MAX: '0' }).RATE_LIMIT_MAX).toBe(0)
+        expect(loadEnv({ RATE_LIMIT_MAX: 'abc' }).RATE_LIMIT_MAX).toBe(60)
+        expect(loadEnv({ RATE_LIMIT_WINDOW_MS: 'abc' }).RATE_LIMIT_WINDOW_MS).toBe(60000)
     })
 
     it('LOGFILES 仅当值为 true 时开启', () => {
@@ -101,10 +146,10 @@ describe('env 显式配置', () => {
         try {
             expect(loadEnv({ NODE_ENV: 'production' }).__PROD__).toBe(true)
             expect(loadEnv({ NODE_ENV: 'production' }).__DEV__).toBe(false)
-            // development 下会打印 envObj
+            // development 下只打印环境变量键名，避免泄露密钥
             expect(loadEnv({ NODE_ENV: 'development' }).__DEV__).toBe(true)
             expect(loadEnv({ NODE_ENV: 'development' }).__PROD__).toBe(false)
-            expect(logSpy).toHaveBeenCalledWith('envObj', {})
+            expect(logSpy).toHaveBeenCalledWith('envKeys', [])
         } finally {
             logSpy.mockRestore()
         }
