@@ -46,6 +46,7 @@
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vercel": "^68.0.0",
     "wrangler": "^4.169.0"
@@ -57,7 +58,6 @@
     "hono": "^4.13.23",
     "push-all-in-one": "4.7.0",
     "tslib": "^2.9.1",
-    "tsx": "^4.23.15",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0"
   },
