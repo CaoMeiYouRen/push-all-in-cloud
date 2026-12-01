@@ -55,7 +55,7 @@ https://push.cmyr.dev
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCaoMeiYouRen%2Fpush-all-in-cloud.git)
 
-> 部署后请在 Vercel 项目设置中配置 `AUTH_FORWARD_KEY`（推荐），或显式设置 `ALLOW_PUBLIC_FORWARD=true`；否则生产环境的 `/forward` 会返回 503。
+> 部署后请在 Vercel 项目设置中配置 `AUTH_PUSH_KEY` 与 `AUTH_FORWARD_KEY`；否则生产环境的 `/push`、`/forward` 会返回 503。如确需匿名访问，必须显式设置 `ALLOW_PUBLIC_PUSH=true` / `ALLOW_PUBLIC_FORWARD=true`（不推荐）。
 
 ### Docker 镜像
 
@@ -92,7 +92,9 @@ wget https://raw.githubusercontent.com/CaoMeiYouRen/push-all-in-cloud/refs/heads
 vim docker-compose.yml  # 也可以是你喜欢的编辑器
 ```
 
-> 在公网部署时请务必修改 AUTH_PUSH_KEY、AUTH_FORWARD_KEY 环境变量。生产环境未设置 `AUTH_FORWARD_KEY` 时，`/forward` 默认返回 503；如确需匿名访问，必须显式设置 `ALLOW_PUBLIC_FORWARD=true`（不推荐）。
+> 在公网部署时请务必设置 AUTH_PUSH_KEY、AUTH_FORWARD_KEY 环境变量。生产环境未设置对应 key 时，`/push`、`/forward` 默认返回 503；如确需匿名访问，必须显式设置 `ALLOW_PUBLIC_PUSH=true` / `ALLOW_PUBLIC_FORWARD=true`（不推荐）。
+>
+> 镜像以非 root 用户 `node` 运行。若开启 `LOGFILES=true` 并使用 `./logs` 目录挂载，请先执行 `mkdir -p logs && chown -R 1000:1000 logs`，否则容器可能无法写入日志。
 
 启动
 
@@ -166,6 +168,8 @@ type ForwardResponse = {
 
 ### /push 接口调用例子
 
+> 生产环境默认要求 `AUTH_PUSH_KEY`，请求需携带 `Authorization: Bearer <key>`；未设置 key 时该接口返回 503。只有显式设置 `ALLOW_PUBLIC_PUSH=true` 才会允许匿名访问（不推荐）。
+
 ```ts
 // 注意：/push 接口需要先配置环境变量！！！
 const url = 'http://your-server-address/push'; // 请将 http://your-server-address 替换为真实地址！
@@ -192,8 +196,10 @@ fetch(url, {
 ### /forward 接口调用例子
 
 > 生产环境默认要求 `AUTH_FORWARD_KEY`，请求需携带 `Authorization: Bearer <key>`；未设置 key 时该接口返回 503。只有显式设置 `ALLOW_PUBLIC_FORWARD=true` 才会允许匿名访问（不推荐）。
+>
+> 为防止 SSRF，`/forward` 默认拒绝私网、回环、链路本地、CGNAT 与云元数据地址，并禁止请求体传入 `PROXY_URL`。如需让 `/forward` 访问自托管内网服务（如本地 OneBot、Ntfy、SMTP），必须显式设置 `ALLOW_PRIVATE_FORWARD=true`，并自行确保该接口仅对可信调用方开放。
 
-提示：可以前往 [push-all-in-cloud 配置生成器](https://push.cmyr.dev/) 在线生成 push-all-in-one 和 push-all-in-cloud 通用配置。
+提示：可以前往 [push-all-in-cloud 配置生成器](https://push.cmyr.dev/) 在线生成 push-all-in-one 和 push-all-in-cloud 通用配置。生成器只在当前页面内存中保存 `AUTH_FORWARD_KEY`，不会写入 localStorage，也不会包含在导出的配置文件中。
 
 ```ts
 const url = 'http://your-server-address/forward'; // 请将 http://your-server-address 替换为真实地址！
@@ -228,9 +234,15 @@ fetch(url, {
 | 环境变量                  | 说明                                                         |
 | ------------------------- | ------------------------------------------------------------ |
 | PORT                      | 运行端口                                                     |
-| AUTH_PUSH_KEY             | 【建议设置】访问 /push 路由，执行推送请求需要的 key。验证方式为 `Bearer Auth`。由于该路由需要在环境变量配置推送渠道，所以不设置该项将有接口被盗刷的风险。 |
+| AUTH_PUSH_KEY             | 【生产环境必须设置】访问 /push 路由，执行推送请求需要的 key。验证方式为 `Bearer Auth`。未设置时生产环境的 `/push` 返回 503；如确需匿名访问，可显式设置 `ALLOW_PUBLIC_PUSH=true`。 |
 | AUTH_FORWARD_KEY          | 【生产环境必须设置】访问 /forward 路由，执行转发推送需要的 key。验证方式为 `Bearer Auth`。未设置时生产环境的 `/forward` 返回 503；如确需匿名访问，可显式设置 `ALLOW_PUBLIC_FORWARD=true`。 |
 | ALLOW_PUBLIC_FORWARD      | 仅用于兼容匿名 `/forward`。默认 `false`；生产环境未设置 `AUTH_FORWARD_KEY` 时返回 503，设为 `true` 才允许匿名访问（不推荐）。 |
+| ALLOW_PUBLIC_PUSH         | 仅用于兼容匿名 `/push`。默认 `false`；生产环境未设置 `AUTH_PUSH_KEY` 时返回 503，设为 `true` 才允许匿名访问（不推荐）。 |
+| ALLOW_PRIVATE_FORWARD     | 是否允许 `/forward` 访问私网、回环、链路本地、CGNAT 与云元数据地址，默认 `false`。仅建议在受控自托管环境中开启。 |
+| RATE_LIMIT_MAX            | `/push`、`/forward` 的固定窗口限流上限，默认 `60`；设为 `0` 关闭限流。 |
+| RATE_LIMIT_WINDOW_MS      | 限流窗口（毫秒），默认 `60000`。 |
+| TRUST_PROXY               | 是否使用 `X-Forwarded-For` / `X-Real-IP` 作为限流 key。未显式配置时仅在 Vercel 上默认开启；反向代理之后设为 `true`，直连部署保持 `false`，避免伪造请求头绕过限流。 |
+| CORS_ORIGIN               | 允许跨域访问的来源，逗号分隔；留空时不启用 CORS（仅同源）。设置为 `*` 会允许任意来源，不推荐。 |
 | SERVER_CHAN_TURBO_SENDKEY | Server 酱·Turbo  SCTKEY。官方文档：https://sct.ftqq.com/     |
 | SERVER_CHAN_V3_SENDKEY    | Server 酱³ 的 sendkey。官方文档：https://sc3.ft07.com/doc    |
 | EMAIL_AUTH_USER           | 自定义邮箱。发件邮箱                                         |
@@ -300,6 +312,15 @@ npm run lint
 
 * GitHub: [@CaoMeiYouRen](https://github.com/CaoMeiYouRen)
 
+
+## 🔒 安全说明
+
+- 公网部署必须设置 `AUTH_PUSH_KEY` 与 `AUTH_FORWARD_KEY`；未设置时生产环境默认返回 503。
+- `/forward` 会按请求配置发起出站请求，默认拒绝私网、回环、链路本地、CGNAT 与云元数据地址，并禁止请求体传入 `PROXY_URL`。仅在受控自托管环境中才建议开启 `ALLOW_PRIVATE_FORWARD=true`。
+- `/push`、`/forward` 带有进程内固定窗口限流（默认 60 次 / 分钟 / IP）；多实例部署时每个实例独立计数。
+- CORS 默认关闭；只有显式配置 `CORS_ORIGIN` 时才允许跨域访问。
+- 配置生成器不会把 `AUTH_FORWARD_KEY` 写入 localStorage，也不会将其包含在导出的配置文件中；导出的渠道配置仍可能包含渠道密钥，请妥善保管。
+- 容器以非 root 用户 `node` 运行；本地构建镜像前请确认 `.env` 等密钥文件已被 `.dockerignore` 排除。
 
 ## 🤝 贡献
 

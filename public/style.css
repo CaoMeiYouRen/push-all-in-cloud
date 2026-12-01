@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    padding: 16px;
+}
+
+#app {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.form-container {
+    margin-bottom: 20px;
+}
+
+.form-container .el-input,
+.form-container .el-textarea {
+    width: 100%;
+    max-width: 600px;
+}
+
+.key-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.key-input-group .el-input {
+    flex: 1;
+}
+
+.security-note {
+    margin: 8px 0 0;
+    color: #b26a00;
+    font-size: 13px;
+}
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.config-section {
+    margin-bottom: 20px;
+}
+
+.config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+@media (min-width: 768px) {
+    .content-wrapper {
+        grid-template-columns: 1fr 1fr;
+    }
+}
