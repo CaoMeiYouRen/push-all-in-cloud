@@ -46,6 +46,11 @@ WORKDIR /app
 
 COPY --from=docker-minifier /app /app
 
+# 运行阶段使用非 root 用户；logs 目录需可写（LOGFILES=true 时使用）
+RUN mkdir -p /app/logs && chown -R node:node /app/logs
+
 EXPOSE 3000
+
+USER node
 
 CMD ["node", "dist/index.js"]

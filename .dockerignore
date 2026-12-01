@@ -4,6 +4,14 @@ Dockerfile*
 docker-compose*
 .dockerignore
 .gitignore
+# local secrets and local-only audit notes
+.env
+.env.*
+.dev.vars
+.vercel
+.wrangler
+.security-audit
+dist
 # .eslintignore
 # .eslintrc.js
 LICENSE
