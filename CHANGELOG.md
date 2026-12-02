@@ -1,5 +1,12 @@
 # push-all-in-cloud
 
+## [2.6.4](https://github.com/CaoMeiYouRen/push-all-in-cloud/compare/v2.6.3...v2.6.4) (2026-12-02)
+
+
+### 🐛 Bug 修复
+
+* **deps:** 修复可升级的 Dependabot 告警（cross-spawn、tar、glob） ([18d53e0](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/18d53e0))
+
 ## [2.6.3](https://github.com/CaoMeiYouRen/push-all-in-cloud/compare/v2.6.2...v2.6.3) (2026-12-02)
 
 
