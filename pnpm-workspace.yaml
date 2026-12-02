@@ -9,6 +9,7 @@ minimumReleaseAgeExclude:
   - miniflare@4.20260617.0
   - wrangler@4.102.0
   - push-all-in-one@4.7.2
+  - tar@8.0.5
 overrides:
   "@tootallnate/once": ^3.0.1
   "@semantic-release/github>undici": 7.30.1
@@ -18,7 +19,7 @@ overrides:
   basic-ftp: 5.3.1
   brace-expansion@^1: ^1.1.21
   browserslist: 4.28.7
-  cross-spawn: ^7.0.6
+  cross-spawn: ^7.1.0
   diff@^4: 4.0.4
   esbuild: 0.28.1
   fast-uri: ^3.1.7
@@ -26,6 +27,7 @@ overrides:
   form-data: 4.0.6
   glob@^10: 10.5.0
   glob@^11: 11.1.0
+  glob@^13: 14.0.7
   handlebars: ^4.7.9
   ip-address: ^10.7.4
   js-yaml@^3: ^4.3.0
@@ -40,7 +42,7 @@ overrides:
   push-all-in-one>nodemailer: 10.6.2
   rollup: ^4.60.1
   smol-toml: ^1.9.0
-  tar@^7: ^7.5.18
+  tar@^7: 8.0.5
   tmp: 0.2.6
   ws: 8.21.0
   yaml: ^2.8.3
