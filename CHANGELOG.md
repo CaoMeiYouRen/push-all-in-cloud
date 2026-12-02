@@ -1,5 +1,17 @@
 # push-all-in-cloud
 
+## [2.6.3](https://github.com/CaoMeiYouRen/push-all-in-cloud/compare/v2.6.2...v2.6.3) (2026-12-02)
+
+
+### 🐛 Bug 修复
+
+* **deps:** 升级 hono、@hono/node-server 与 follow-redirects 修复安全公告 ([ae73bc7](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/ae73bc7))
+* **deps:** 升级 push-all-in-one 至 4.7.2 ([596b9d5](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/596b9d5))
+* **deps:** 升级 semantic-release-cmyr-config 至 1.1.1 修复 Release notes 生成失败 ([623e443](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/623e443))
+* **docker:** 排除本地密钥文件并以非 root 用户运行 ([f6dcbdf](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/f6dcbdf))
+* **security:** 配置页增加 SRI/CSP 并移除 localStorage 中的转发密钥 ([e4df3dc](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/e4df3dc))
+* **security:** 默认拒绝匿名 /push，并为 /forward 增加 SSRF 防护与限流 ([e125e63](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/e125e63))
+
 ## [2.6.2](https://github.com/CaoMeiYouRen/push-all-in-cloud/compare/v2.6.1...v2.6.2) (2026-10-24)
 
 
