@@ -171,6 +171,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Docker Hub README & description sync
         uses: meeDamian/sync-readme@v1.0.6
         with:
