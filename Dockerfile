@@ -20,8 +20,6 @@ FROM nodejs AS docker-minifier
 
 WORKDIR /app
 
-RUN pnpm add @vercel/nft@0.24.4 fs-extra@11.2.0 --save-prod
-
 COPY --from=builder /app /app
 
 RUN export PROJECT_ROOT=/app/ && \
