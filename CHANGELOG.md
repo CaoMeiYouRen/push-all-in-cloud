@@ -1,5 +1,13 @@
 # push-all-in-cloud
 
+## [2.6.5](https://github.com/CaoMeiYouRen/push-all-in-cloud/compare/v2.6.4...v2.6.5) (2026-12-21)
+
+
+### 🐛 Bug 修复
+
+* **deps:** 升级 glob、minimatch 等传递依赖修复安全告警 ([65718ef](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/65718ef))
+* **docker:** 使用锁文件依赖替代镜像裁剪阶段无锁安装 ([3b273c1](https://github.com/CaoMeiYouRen/push-all-in-cloud/commit/3b273c1))
+
 ## [2.6.4](https://github.com/CaoMeiYouRen/push-all-in-cloud/compare/v2.6.3...v2.6.4) (2026-12-02)
 
 
