@@ -142,6 +142,21 @@ describe('POST /push', () => {
         expect(mockedBatchPush).not.toHaveBeenCalled()
     })
 
+    it('推送实现抛出普通异常时应返回 500 且不泄露错误详情', async () => {
+        mockedBatchPush.mockRejectedValueOnce(new Error('secret internal error'))
+
+        const response = await jsonRequest('/push', { title: '标题' })
+        const body = await response.json() as ErrorResponse
+
+        expect(response.status).toBe(500)
+        expect(body).toEqual({
+            status: 500,
+            statusText: 'INTERNAL_SERVER_ERROR',
+            message: 'Internal Server Error',
+        })
+        expect(mockedWinstonLogger.error).toHaveBeenCalled()
+    })
+
     it('应把进程环境变量中的字符串配置传给 batchPushAllInOne', async () => {
         process.env.PUSH_TEST_SENTINEL = 'sentinel'
 
