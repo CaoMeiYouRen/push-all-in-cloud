@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "dotenv": "^18.0.10",
     "hono": "^5.0.5",
     "push-all-in-one": "4.7.2",
