@@ -52,3 +52,4 @@ overrides:
   moment: ^2.31.0
   minimatch@10: 11.0.15
   zod: 4.6.7
+  tar: ^8.1.4
