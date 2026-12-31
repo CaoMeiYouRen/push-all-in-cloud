@@ -68,8 +68,8 @@ importers:
         specifier: ^5.0.6
         version: 5.0.6
       push-all-in-one:
-        specifier: 4.7.2
-        version: 4.7.2
+        specifier: 4.8.0
+        version: 4.8.0
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -3969,8 +3969,8 @@ packages:
     resolution: {integrity: sha512-UjOaSel/iddGZJ5xP/Eixh6dY1XghiBw4XK13rCCIJcJfyhhoul/7KhLLUGtebEj6GDYM6Vnx/mVsjx2L/mFIA==}
     engines: {node: '>=12.0.0'}
 
-  ip-address@10.7.4:
-    resolution: {integrity: sha512-DWBMKyeM25D70nrIiTkgQth59/G+naKOTep6huF9j+GmeK3DMD60Zvxg5d5qQnz+38AHgou6ean2LECX+lrKDg==}
+  ip-address@10.7.8:
+    resolution: {integrity: sha512-+8FnKCMojco38ZaIPeXH3tuGvPugGeu9qn3047/yst8m7wfd4B9H4rXTi9rD3hRTIQqYEj8EAea0MpBHR0m6Lg==}
     engines: {node: '>= 12'}
 
   is-arrayish@0.2.1:
@@ -5005,8 +5005,8 @@ packages:
   pure-rand@7.0.1:
     resolution: {integrity: sha512-oTUZM/NAZS8p7ANR3SHh30kXB+zK2r2BPcEn/awJIbOvq82WoMN4p62AWWp3Hhw50G0xMsw1mhIBLqHw64EcNQ==}
 
-  push-all-in-one@4.7.2:
-    resolution: {integrity: sha512-IJHbCdazpHBC6OTIB9gUXV9TgWVeuAwE9w3lxFk3YNdNmprHgBQbXEjvySdyzRTuR1bTXlD7OpQ7mKm1LY6YwA==}
+  push-all-in-one@4.8.0:
+    resolution: {integrity: sha512-Viq1P1N+BeqsmHy6xfoDGQSInUv3KiR4qVGavJLupVMJAYnzmc0St1DIczY54JPDXldTKdVHGZK1ADfjkrm9ow==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
 
   qified@0.10.1:
@@ -5230,12 +5230,12 @@ packages:
     resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
     engines: {node: '>= 18'}
 
-  socks-proxy-agent@10.1.0:
-    resolution: {integrity: sha512-WlMj/67cEJ6MDI1OcsnjuYKDNDoyPCCYZ249kuuXPiMDw9F8PXkVaQ7YWu3siTydfQ/4BEZcvGzu+aYvz7dDCQ==}
+  socks-proxy-agent@10.1.1:
+    resolution: {integrity: sha512-Sbsscs5vHujX9m1nPku9C9sXy6/qgFtBB2EI48Fi5+EAnvFCa643OEWoK9huMNSAG4ZBGkmRdIBUVLWGJY6Lqw==}
     engines: {node: '>= 20'}
 
-  socks@2.8.9:
-    resolution: {integrity: sha512-LJhUYUvItdQ0LkJTmPeaEObWXAqFyfmP85x0tch/ez9cahmhlBBLbIqDFnvBnUJGagb0JbIQrkBs1wJ+yRYpEw==}
+  socks@2.8.11:
+    resolution: {integrity: sha512-2H/uQ7+SNP0hK16RorTak0mWrFoqo4AnAVGSUl2dT07obgWdWt9grml+VDl1LklgUOPWM4Abo0u86Cvp8vFjYw==}
     engines: {node: '>= 10.0.0', npm: '>= 3.0.0'}
 
   source-map-js@1.2.2:
@@ -9883,7 +9883,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  ip-address@10.7.4: {}
+  ip-address@10.7.8: {}
 
   is-arrayish@0.2.1: {}
 
@@ -10995,14 +10995,14 @@ snapshots:
 
   pure-rand@7.0.1: {}
 
-  push-all-in-one@4.7.2:
+  push-all-in-one@4.8.0:
     dependencies:
       '@colors/colors': 1.6.1
       axios: 1.22.0(debug@4.4.3)
       debug: 4.4.3
       https-proxy-agent: 9.1.0
       nodemailer: 10.6.2
-      socks-proxy-agent: 10.1.0
+      socks-proxy-agent: 10.1.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -11316,17 +11316,17 @@ snapshots:
   smol-toml@1.9.1:
     optional: true
 
-  socks-proxy-agent@10.1.0:
+  socks-proxy-agent@10.1.1:
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3
-      socks: 2.8.9
+      socks: 2.8.11
     transitivePeerDependencies:
       - supports-color
 
-  socks@2.8.9:
+  socks@2.8.11:
     dependencies:
-      ip-address: 10.7.4
+      ip-address: 10.7.8
       smart-buffer: 4.2.0
 
   source-map-js@1.2.2: {}
