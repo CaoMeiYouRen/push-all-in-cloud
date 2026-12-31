@@ -27,7 +27,7 @@
     "@cao-mei-you-ren/avue-types": "^1.1.0",
     "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vercel/nft": "1.11.23",
     "commitizen": "^6.1.1",
     "commitlint": "^21.2.4",
