@@ -41,7 +41,7 @@
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "lint-staged": "^17.6.2",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.6",
     "semantic-release": "26.0.1",
     "semantic-release-cmyr-config": "^1.1.1",
     "ts-jest": "^29.4.15",
