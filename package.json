@@ -28,7 +28,7 @@
     "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
-    "@vercel/nft": "1.10.0",
+    "@vercel/nft": "1.11.23",
     "commitizen": "^6.1.1",
     "commitlint": "^21.2.4",
     "commitlint-config-cmyr": "1.0.1",
