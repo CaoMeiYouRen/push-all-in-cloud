@@ -57,7 +57,7 @@
     "@hono/node-server": "^2.2.0",
     "axios": "^1.22.0",
     "dotenv": "^18.0.10",
-    "hono": "^5.0.5",
+    "hono": "^5.0.6",
     "push-all-in-one": "4.7.2",
     "tslib": "^2.9.1",
     "winston": "^3.19.0",
