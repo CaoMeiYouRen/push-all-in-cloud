@@ -30,7 +30,7 @@
     "@types/node": "^26.6.12",
     "@vercel/nft": "1.11.23",
     "commitizen": "^6.1.1",
-    "commitlint": "^21.2.4",
+    "commitlint": "^21.3.0",
     "commitlint-config-cmyr": "2.0.0",
     "cross-env": "^10.1.0",
     "cz-conventional-changelog-cmyr": "2.0.1",
